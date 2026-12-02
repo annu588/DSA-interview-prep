@@ -67,4 +67,104 @@ object TwoPointerProblems {
 
         return intArrayOf()
     }
+
+    /*
+ * 15. 3Sum
+ *
+ * Problem Description:
+ * Given an integer array nums, return all unique triplets
+ * [nums[i], nums[j], nums[k]] such that:
+ *
+ * i != j, i != k, j != k
+ * nums[i] + nums[j] + nums[k] == 0
+ *
+ * The solution must not contain duplicate triplets.
+ *
+ * Example 1:
+ * Input: nums = [-1, 0, 1, 2, -1, -4]
+ * Output: [[-1, -1, 2], [-1, 0, 1]]
+ *
+ * Example 2:
+ * Input: nums = [0, 1, 1]
+ * Output: []
+ *
+ * Example 3:
+ * Input: nums = [0, 0, 0]
+ * Output: [[0, 0, 0]]
+ *
+ * Approach: Sorting + Two Pointers
+ *
+ * 1. Sort the array in ascending order.
+ * 2. Iterate through the array and fix the first element.
+ * 3. Skip duplicate first elements to avoid duplicate triplets.
+ * 4. Initialize left and right pointers for the remaining array.
+ * 5. Calculate the sum of all three elements.
+ * 6. If sum equals zero, add the triplet and skip duplicates.
+ * 7. If sum is less than zero, move the left pointer forward.
+ * 8. If sum is greater than zero, move the right pointer backward.
+ * 9. Return all unique triplets.
+ *
+ * Time Complexity: O(n²)
+ * Space Complexity: O(1) auxiliary space, excluding sorting
+ *                   and the result list.
+ *
+ * n = total number of elements in the array
+ */
+
+    fun threeSum(nums: IntArray): List<List<Int>> {
+
+        // Sort the array to apply the two-pointer approach
+        nums.sort()
+
+        val ansArray = mutableListOf<List<Int>>()
+
+        for (i in 0 until nums.size - 2) {
+
+            // Skip duplicate first elements
+            if (i > 0 && nums[i] == nums[i - 1]) continue
+
+            // Initialize left and right pointers
+            var l = i + 1
+            var r = nums.lastIndex
+
+            while (l < r) {
+
+                val sum = nums[i] + nums[l] + nums[r]
+
+                when {
+                    sum == 0 -> {
+
+                        // Add the triplet to the result
+                        ansArray.add(listOf(nums[i], nums[l], nums[r]))
+
+                        // Move both pointers
+                        l++
+                        r--
+
+                        // Skip duplicate left elements
+                        while (l < r && nums[l] == nums[l - 1]) {
+                            l++
+                        }
+
+                        // Skip duplicate right elements
+                        while (l < r && nums[r] == nums[r + 1]) {
+                            r--
+                        }
+                    }
+
+                    // Increase the sum
+                    sum < 0 -> {
+                        l++
+                    }
+
+                    // Decrease the sum
+                    else -> {
+                        r--
+                    }
+                }
+            }
+        }
+
+        return ansArray
+    }
 }
