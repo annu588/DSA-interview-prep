@@ -24,10 +24,10 @@ A structured collection of Data Structures and Algorithms problems solved using 
 | 1 | Arrays | 🚧 In Progress |
 | 2 | Strings | 📅 Upcoming |
 | 3 | Sliding Window | 🚧 In Progress |
-| 4 | Two Pointers | 📅 Upcoming |
-| 5 | Hashing | 📅 Upcoming |
+| 4 | Two Pointers | 🚧 In Progress |
+| 5 | Hashing | 🚧 In Progress |
 | 6 | Prefix Sum | 📅 Upcoming |
-| 7 | Binary Search | 📅 Upcoming |
+| 7 | Binary Search | 🚧 In Progress |
 | 8 | Linked List | 📅 Upcoming |
 | 9 | Stack & Queue | 📅 Upcoming |
 | 10 | Recursion & Backtracking | 📅 Upcoming |
@@ -38,10 +38,24 @@ A structured collection of Data Structures and Algorithms problems solved using 
 | 15 | Dynamic Programming | 📅 Upcoming |
 | 16 | Bit Manipulation | 📅 Upcoming |
 
+## Implemented Solutions
+
+| Topic | Source | Solutions |
+|---|---|---|
+| Arrays (Easy) | [ArrayEasy.kt](src/array/ArrayEasy.kt) | Two Sum |
+| Arrays (Medium) | [ArrayMedium.kt](src/array/ArrayMedium.kt) | Product of Array Except Self, Container With Most Water, Find the Duplicate Number, Sort Colors |
+| Sliding Window | [SlidingWindowProblems.kt](src/slidingwindow/SlidingWindowProblems.kt) | Longest Substring Without Repeating Characters |
+| Two Pointers | [TwoPointerProblems.kt](src/twopointers/TwoPointerProblems.kt) | Two Sum II, 3Sum |
+| Hashing | [HashingProblems.kt](src/hashing/HashingProblems.kt) | Top K Frequent Elements |
+| Binary Search | [BinarySearchProblems.kt](src/binarysearch/BinarySearchProblems.kt) | Iterative Binary Search |
+
+[ArrayMedium.kt](src/array/ArrayMedium.kt) also includes a practice routine that groups zeros before ones in a binary array.
+
 ## 📂 Project Structure
 
 ```text
 src/
+├── Main.kt
 ├── array/
 │   ├── ArrayEasy.kt
 │   ├── ArrayMedium.kt
@@ -51,8 +65,11 @@ src/
 │   └── SlidingWindowProblems.kt
 │
 ├── twopointers/
+│   └── TwoPointerProblems.kt
 ├── hashing/
+│   └── HashingProblems.kt
 ├── binarysearch/
+│   └── BinarySearchProblems.kt
 ├── linkedlist/
 ├── stackqueue/
 ├── trees/

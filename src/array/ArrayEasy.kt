@@ -1,6 +1,6 @@
-package arrayandhashing
+package array
 
-object ArrayAndHashing {
+object ArrayEasy {
     /*
  * 1. Two Sum
  *

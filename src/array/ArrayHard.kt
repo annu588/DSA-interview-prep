@@ -1,0 +1,3 @@
+package array
+
+object ArrayHard
