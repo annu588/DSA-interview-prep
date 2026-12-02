@@ -1,0 +1,63 @@
+package arrayandhashing
+
+object ArrayAndHashing {
+    /*
+ * 1. Two Sum
+ *
+ * Problem Description:
+ * Given an integer array nums and an integer target, return
+ * the indices of two numbers such that they add up to target.
+ *
+ * Each input has exactly one solution, and you cannot use
+ * the same element twice. You may return the indices in any order.
+ *
+ * Example 1:
+ * Input: nums = [2, 7, 11, 15], target = 9
+ * Output: [0, 1]
+ *
+ * Example 2:
+ * Input: nums = [3, 2, 4], target = 6
+ * Output: [1, 2]
+ *
+ * Example 3:
+ * Input: nums = [3, 3], target = 6
+ * Output: [0, 1]
+ *
+ * Approach: HashMap (One Pass)
+ *
+ * 1. Create a HashMap to store elements and their indices.
+ * 2. Iterate through the array.
+ * 3. Calculate the complement: target - nums[i].
+ * 4. Check if the complement already exists in the HashMap.
+ * 5. If found, return the indices of both elements.
+ * 6. Otherwise, store the current element and its index.
+ *
+ * Time Complexity: O(n)
+ * Space Complexity: O(n)
+ *
+ * n = total number of elements in the array
+ */
+
+    fun twoSum(nums: IntArray, target: Int): IntArray {
+
+        // Store each element along with its index
+        val map = mutableMapOf<Int, Int>()
+
+        for (i in nums.indices) {
+
+            // Calculate the required complement
+            val complement = target - nums[i]
+
+            // Check if the complement has already been visited
+            if (map.containsKey(complement)) {
+                return intArrayOf(map[complement]!!, i)
+            }
+
+            // Store the current element and its index
+            map[nums[i]] = i
+        }
+
+        // Return an empty array if no valid pair is found
+        return intArrayOf()
+    }
+}
