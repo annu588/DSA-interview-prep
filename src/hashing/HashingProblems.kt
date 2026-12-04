@@ -4,6 +4,8 @@ import java.util.PriorityQueue
 
 object HashingProblems {/*
      * 347. Top K Frequent Elements
+     * Platform: LeetCode. Difficulty: Medium.
+     * Constraints: 1 <= nums.size <= 100,000. Values are in [-10,000, 10,000]. The top-k set is unique and k is between 1 and the number of distinct values.
      *
      * Problem Description:
      * Given an integer array nums and an integer k, return the

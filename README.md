@@ -26,7 +26,7 @@ A structured collection of Data Structures and Algorithms problems solved using 
 | 3 | Sliding Window | 🚧 In Progress |
 | 4 | Two Pointers | 🚧 In Progress |
 | 5 | Hashing | 🚧 In Progress |
-| 6 | Prefix Sum | 📅 Upcoming |
+| 6 | Prefix Sum | 🚧 In Progress |
 | 7 | Binary Search | 🚧 In Progress |
 | 8 | Linked List | 📅 Upcoming |
 | 9 | Stack & Queue | 📅 Upcoming |
@@ -42,14 +42,16 @@ A structured collection of Data Structures and Algorithms problems solved using 
 
 | Topic | Source | Solutions |
 |---|---|---|
-| Arrays (Easy) | [ArrayEasy.kt](src/array/ArrayEasy.kt) | Two Sum |
+| Arrays (Easy) | [ArrayEasy.kt](src/array/ArrayEasy.kt) | Two Sum, Squares of a Sorted Array |
 | Arrays (Medium) | [ArrayMedium.kt](src/array/ArrayMedium.kt) | Product of Array Except Self, Container With Most Water, Find the Duplicate Number, Sort Colors |
-| Sliding Window | [SlidingWindowProblems.kt](src/slidingwindow/SlidingWindowProblems.kt) | Longest Substring Without Repeating Characters |
+| Sliding Window | [SlidingWindowProblems.kt](src/slidingwindow/SlidingWindowProblems.kt) | Longest Substring Without Repeating Characters, Longest Substring with At Most K Distinct Characters |
 | Two Pointers | [TwoPointerProblems.kt](src/twopointers/TwoPointerProblems.kt) | Two Sum II, 3Sum |
 | Hashing | [HashingProblems.kt](src/hashing/HashingProblems.kt) | Top K Frequent Elements |
 | Binary Search | [BinarySearchProblems.kt](src/binarysearch/BinarySearchProblems.kt) | Iterative Binary Search |
 
 [ArrayMedium.kt](src/array/ArrayMedium.kt) also includes a practice routine that groups zeros before ones in a binary array.
+
+Next Permutation is documented in [ArrayMedium.kt](src/array/ArrayMedium.kt) and is awaiting implementation.
 
 ## 📂 Project Structure
 
@@ -84,13 +86,14 @@ src/
 Each problem includes:
 
 - Problem statement
+- Input constraints
 - Platform and problem number
 - Difficulty level
 - Approach and explanation
 - Kotlin implementation
 - Time complexity
 - Space complexity
-- Example test cases
+- Example inputs and expected outputs
 
 ## 📈 Progress Tracking
 

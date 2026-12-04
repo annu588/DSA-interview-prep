@@ -10,6 +10,8 @@ object ArrayMedium {
 
     /*
  * 238. Product of Array Except Self
+ * Platform: LeetCode. Difficulty: Medium.
+ * Constraints: 2 <= nums.size <= 100,000. Each value is in [-30, 30]. Prefix, suffix, and output products fit in a signed 32-bit integer.
  *
  * Problem Description:
  * Given an integer array nums, return an array answer such
@@ -74,6 +76,8 @@ object ArrayMedium {
 
     /*
  * 11. Container With Most Water
+ * Platform: LeetCode. Difficulty: Medium.
+ * Constraints: 2 <= height.size <= 100,000. Each height is in [0, 10,000].
  *
  * Problem Description:
  * Given an integer array height of length n, where each
@@ -147,6 +151,8 @@ object ArrayMedium {
 
     /*
  * 287. Find the Duplicate Number
+ * Platform: LeetCode. Difficulty: Medium.
+ * Constraints: 1 <= n <= 100,000. The array has n + 1 entries in [1, n], and exactly one distinct value repeats.
  *
  * Problem Description:
  * Given an array nums containing n + 1 integers where
@@ -212,6 +218,8 @@ object ArrayMedium {
 
     /*
  * 75. Sort Colors
+ * Platform: LeetCode. Difficulty: Medium.
+ * Constraints: 1 <= nums.size <= 300. Each value is 0, 1, or 2. The examples show nums after in-place mutation.
  *
  * Problem Description:
  * Given an array nums containing n objects colored red,
@@ -286,6 +294,14 @@ object ArrayMedium {
         }
     }
 
+    /**
+     * Binary-array practice. Sort nums in place by moving zeros before ones.
+     * Constraints: nums can be empty and contains only 0 and 1.
+     * Input: nums = [1, 0, 1, 0]
+     * Output: nums = [0, 0, 1, 1] after mutation
+     * Approach: Scan once and swap each zero into the next leading position.
+     * Time: O(n). Extra space: O(1).
+     */
     fun sortZeroOneTwo(nums: IntArray) {
         var read = 0
         var write  = 0
@@ -300,4 +316,18 @@ object ArrayMedium {
         }
     }
 
+    /**
+     * LeetCode 31. Next Permutation (Medium, pending implementation).
+     * Rearrange nums into the next lexicographically larger permutation.
+     * If it is already the largest permutation, rearrange it in ascending order.
+     * Constraints: 1 <= nums.size <= 100, 0 <= nums[i] <= 100,
+     * and the change must be in place with O(1) extra space.
+     * Input: nums = [1, 3, 2]
+     * Expected output: nums = [2, 1, 3] after mutation
+     * Input: nums = [2, 1]
+     * Expected output: nums = [1, 2] after mutation
+     */
+    fun nextPermutation(nums: IntArray): Unit {
+
+    }
 }

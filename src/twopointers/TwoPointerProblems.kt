@@ -4,6 +4,8 @@ object TwoPointerProblems {
 
     /*
  * 167. Two Sum II - Input Array Is Sorted
+ * Platform: LeetCode. Difficulty: Medium.
+ * Constraints: 2 <= numbers.size <= 30,000. Values and target are in [-1,000, 1,000]. Use O(1) extra space.
  *
  * Problem Description:
  * Given a 1-indexed integer array numbers sorted in
@@ -70,6 +72,8 @@ object TwoPointerProblems {
 
     /*
  * 15. 3Sum
+ * Platform: LeetCode. Difficulty: Medium.
+ * Constraints: 3 <= nums.size <= 3,000. Values are in [-100,000, 100,000].
  *
  * Problem Description:
  * Given an integer array nums, return all unique triplets

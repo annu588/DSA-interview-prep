@@ -3,6 +3,8 @@ package array
 object ArrayEasy {
     /*
  * 1. Two Sum
+ * Platform: LeetCode. Difficulty: Easy.
+ * Constraints: 2 <= nums.size <= 10,000. Values and target are in [-10^9, 10^9].
  *
  * Problem Description:
  * Given an integer array nums and an integer target, return
@@ -59,5 +61,34 @@ object ArrayEasy {
 
         // Return an empty array if no valid pair is found
         return intArrayOf()
+    }
+
+    /**
+     * LeetCode 977. Squares of a Sorted Array (Easy).
+     * Return the squares of the input values in nondecreasing order.
+     * Constraints: 1 <= nums.size <= 10,000, values are in [-10,000, 10,000],
+     * and nums is sorted in nondecreasing order.
+     * Input: nums = [-5, -2, 0, 1, 4]
+     * Output: [0, 1, 4, 16, 25]
+     * Approach: Compare the squares at both ends and fill the result from right to left.
+     * Time: O(n). Extra space: O(1), excluding the result.
+     */
+    fun sortedSquares(nums: IntArray): IntArray {
+        val res = IntArray(nums.size)
+        var idx = nums.lastIndex
+        var l = 0
+        var r = nums.lastIndex
+        while (l <= r) {
+            val sqrOfRight = nums[r] * nums[r]
+            val sqrOfLeft = nums[l] * nums[l]
+            if (sqrOfLeft < sqrOfRight) {
+                res[idx--] = sqrOfRight
+                r--
+            } else {
+                res[idx--] = sqrOfLeft
+                l++
+            }
+        }
+        return res
     }
 }
