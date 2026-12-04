@@ -330,4 +330,152 @@ object ArrayMedium {
     fun nextPermutation(nums: IntArray): Unit {
 
     }
+
+    /**
+     * LeetCode 229. Majority Element II (Medium). Prep bank #9.
+     * Problem: Return all values appearing more than floor(n / 3) times.
+     * Constraints: 1 <= nums.size <= 50,000. Return each qualifying value once.
+     * Input: nums = [1, 2, 1, 2, 3]
+     * Expected output: [1, 2] in any order
+     * Brute-force baseline: Rescan the input to count each candidate and avoid adding duplicates. O(n²) time, O(1) space excluding output.
+     */
+    fun majorityElementII(nums: IntArray): List<Int> {
+        val ansList = mutableListOf<Int>()
+        var majority1 = 0
+        var majority2 = 0
+        var count1 = 0
+        var count2 = 0
+        for (num in nums){
+            when{
+                num == majority1 -> count1++
+                num == majority2 -> count2++
+                count1 == 0 ->{
+                    majority1 = num
+                    count1 = 1
+                }
+                count2 == 0 ->{
+                    majority2 = num
+                    count2 = 1
+                }
+                else ->{
+                    count1--
+                    count2--
+                }
+            }
+        }
+
+        // verify majority
+        count1 = 0
+        count2 = 0
+        for (num in nums){
+            if (num == majority1)
+                count1++
+            else if (num == majority2)
+                count2++
+        }
+        if (count1 > nums.size/3)ansList.add(majority1)
+
+        if (count2 > nums.size/3) ansList.add(majority2)
+        return ansList
+    }
+
+    /**
+     * LeetCode 48. Rotate Image (Medium).
+     * Problem: Rotate a square matrix 90 degrees clockwise in place.
+     * Constraints: 1 <= n <= 20, every row has n entries, and values are in
+     * [-1,000, 1,000]. The rotation must use the supplied matrix.
+     * Input: matrix = [[1, 2], [3, 4]]
+     * Expected output: matrix becomes [[3, 1], [4, 2]].
+     * Brute-force baseline: Write each cell to its rotated position in a second
+     * matrix and copy the result back. O(n²) time and O(n²) extra space.
+     * Approach: Transpose across the main diagonal, then reverse each row.
+     * Time: O(n²). Extra space: O(1).
+     */
+    fun rotate(matrix: Array<IntArray>) {
+        for (row in matrix.indices) {
+            for (column in row + 1 until matrix.size) {
+                val value = matrix[row][column]
+                matrix[row][column] = matrix[column][row]
+                matrix[column][row] = value
+            }
+        }
+        for (row in matrix) {
+            var left = 0
+            var right = row.lastIndex
+            while (left < right) {
+                swap(row, left, right)
+                left++
+                right--
+            }
+        }
+    }
+
+    /**
+     * LeetCode 73. Set Matrix Zeroes (Medium).
+     * Problem: For every original zero, set its entire row and column to zero in place.
+     * Constraints: The matrix is rectangular with 1 to 200 rows and columns.
+     * Values fit in a signed 32-bit integer.
+     * Input: matrix = [[1, 2, 0], [4, 5, 6]]
+     * Expected output: matrix becomes [[0, 0, 0], [4, 5, 0]].
+     * Brute-force baseline: Copy the matrix, then zero a row and column in the
+     * original for every zero found in the copy. O(mn(m + n)) time and O(mn) extra space.
+     * Approach: Mark the rows and columns containing original zeros in two
+     * Boolean arrays. On a second pass, zero cells in any marked row or column.
+     * Time: O(mn). Extra space: O(m + n).
+     */
+    fun setZeroes(matrix: Array<IntArray>) {
+        val zeroRows = BooleanArray(matrix.size)
+        val zeroColumns = BooleanArray(matrix[0].size)
+
+        for (row in matrix.indices) {
+            for (column in zeroColumns.indices) {
+                if (matrix[row][column] == 0) {
+                    zeroRows[row] = true
+                    zeroColumns[column] = true
+                }
+            }
+        }
+        for (row in matrix.indices) {
+            for (column in zeroColumns.indices) {
+                if (zeroRows[row] || zeroColumns[column]) {
+                    matrix[row][column] = 0
+                }
+            }
+        }
+    }
+
+    /**
+     * LeetCode 56. Merge Intervals (Medium). Prep bank #12.
+     * Problem: Combine all overlapping closed intervals. Intervals sharing an endpoint overlap.
+     * Constraints: 1 to 10,000 intervals, each a [start, end] pair with
+     * 0 <= start <= end <= 10,000.
+     * Input: intervals = [[1, 2], [2, 4], [7, 8]]
+     * Expected output: [[1, 4], [7, 8]]
+     * Input: intervals = [[6, 8], [1, 5], [2, 4]]
+     * Expected output: [[1, 5], [6, 8]]
+     * Brute-force baseline: Repeatedly scan for any overlapping pair and replace it with its union. O(n³) worst-case time, O(n) space.
+     * Approach: Sort the input array by start, then merge into the last output interval.
+     * Time: O(n log n). Space: O(n), including the merged intervals.
+     */
+    fun merge(intervals: Array<IntArray>): Array<IntArray> {
+        intervals.sortBy { it[0] }
+
+        val mergedIntervals = mutableListOf<IntArray>()
+
+        for (interval in intervals) {
+            val start = interval[0]
+            val end = interval[1]
+
+            if (mergedIntervals.isEmpty() ||
+                start > mergedIntervals.last()[1]
+            ) {
+                mergedIntervals.add(intArrayOf(start, end))
+            } else {
+                val lastInterval = mergedIntervals.last()
+                lastInterval[1] = maxOf(lastInterval[1], end)
+            }
+        }
+
+        return mergedIntervals.toTypedArray()
+    }
 }

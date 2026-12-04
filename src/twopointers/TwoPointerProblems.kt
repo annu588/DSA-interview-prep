@@ -171,4 +171,95 @@ object TwoPointerProblems {
 
         return ansArray
     }
+
+    /**
+     * LeetCode 125. Valid Palindrome (Easy). Prep bank #23.
+     * Problem: Check whether the string reads the same both ways after retaining only alphanumeric characters and ignoring case.
+     * Constraints: 1 <= s.length <= 200,000, with printable ASCII input.
+     * Input: s = "A-b-a!"
+     * Expected output: true
+     * Brute-force baseline: Build a filtered lowercase string and compare it with its reverse. O(n) time, O(n) space.
+     */
+    fun isPalindrome(s: String): Boolean = TODO("Day 1 #23")
+
+    /**
+     * LeetCode 42. Trapping Rain Water (Hard). Prep bank #27.
+     * Problem: Return the total water trapped above unit-width bars.
+     * Constraints: 1 <= height.size <= 20,000 and each height is in [0, 100,000].
+     * Input: height = [3, 0, 2, 0, 3]
+     * Expected output: 7
+     * Brute-force baseline: For each position, scan both sides for their tallest bars. O(n²) time, O(1) space.
+     */
+    fun trap(height: IntArray): Int {
+        var leftMax = 0
+        var rightMax = 0
+        var left = 0
+        var right = height.lastIndex
+        var trappedWater = 0
+
+        while (left < right) {
+            if (height[left] < height[right]) {
+                if (height[left] > leftMax) {
+                    leftMax = height[left]
+                } else {
+                    trappedWater += leftMax - height[left]
+                }
+                left++
+            } else {
+                if (height[right] > rightMax) {
+                    rightMax = height[right]
+                } else {
+                    trappedWater += rightMax - height[right]
+                }
+                right--
+            }
+        }
+
+        return trappedWater
+    }
+
+    /**
+     * LeetCode 26. Remove Duplicates from Sorted Array (Easy). Prep bank #28.
+     * Problem: Return the number of distinct values and put them in the first k positions in sorted order.
+     * Constraints: 1 <= nums.size <= 30,000. Input is sorted and the result must be written in place.
+     * Input: nums = [1, 1, 2, 2, 4]
+     * Expected output: k = 3, prefix = [1, 2, 4]
+     * Brute-force baseline: Build a temporary list of distinct values by scanning sorted runs, then copy it back. O(n) time, O(n) auxiliary space.
+     */
+    fun removeDuplicates(nums: IntArray): Int {
+        if (nums.isEmpty()) return 0
+
+        var writeIndex = 1
+
+        for (readIndex in 1 until nums.size) {
+            if (nums[readIndex] != nums[writeIndex - 1]) {
+                nums[writeIndex] = nums[readIndex]
+                writeIndex++
+            }
+        }
+
+        return writeIndex
+    }
+
+    /**
+     * LeetCode 283. Move Zeroes (Easy). Prep bank #30.
+     * Problem: Move zeros to the end in place while preserving the order of nonzero values.
+     * Constraints: 1 <= nums.size <= 10,000, values fit in Int, and copying the array is prohibited.
+     * Input: nums = [0, 5, 0, 2]
+     * Expected output: nums becomes [5, 2, 0, 0]
+     * Brute-force baseline: For each nonzero after a gap, shift it left with adjacent swaps. O(n²) time, O(1) space.
+     */
+    fun moveZeroes(nums: IntArray) {
+        var writeIndex = 0
+
+        for (readIndex in nums.indices) {
+            if (nums[readIndex] != 0) {
+                val temp = nums[readIndex]
+                nums[readIndex] = nums[writeIndex]
+                nums[writeIndex] = temp
+
+                writeIndex++
+            }
+        }
+    }
 }

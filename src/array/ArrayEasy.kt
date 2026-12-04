@@ -91,4 +91,28 @@ object ArrayEasy {
         }
         return res
     }
+
+    /**
+     * LeetCode 169. Majority Element (Easy). Prep bank #8.
+     * Problem: Return the value that occurs more than half the time.
+     * Constraints: 1 <= nums.size <= 50,000 and a strict majority exists.
+     * Input: nums = [5, 2, 5]
+     * Expected output: 5
+     * Brute-force baseline: Count occurrences by rescanning for each candidate. O(n²) time, O(1) space.
+     */
+    fun majorityElement(nums: IntArray): Int {
+        var majority = 0
+        var count = 0
+        for (num in nums) {
+            if (count == 0) {
+                majority = num
+            }
+            if (majority == num) {
+                count++
+            } else {
+                count--
+            }
+        }
+        return majority
+    }
 }
